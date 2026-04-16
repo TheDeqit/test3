@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V60 Coffee Brew Simulator</title>
+    <meta name="description" content="Physics-based V60 coffee percolation and heat loss simulator.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="controls-panel">
+            <h1>V60 Simulator</h1>
+            <p class="subtitle">Percolation & Thermodynamics</p>
+            
+            <div class="control-group">
+                <label for="grind-size">Grind Size (<span id="grind-val">600</span> &mu;m)
+                    <span class="tooltip" title="Affects permeability via Kozeny-Carman law">ⓘ</span>
+                </label>
+                <input type="range" id="grind-size" min="200" max="1200" step="10" value="600">
+            </div>
+
+            <div class="control-group">
+                <label for="coffee-mass">Coffee Mass (<span id="mass-val">15</span> g)</label>
+                <input type="range" id="coffee-mass" min="10" max="30" step="1" value="15">
+            </div>
+
+            <div class="control-group">
+                <label for="water-temp">Water Temp (<span id="temp-val">95</span> &deg;C)</label>
+                <input type="range" id="water-temp" min="80" max="100" step="1" value="95">
+            </div>
+
+            <div class="control-group">
+                <label for="pour-rate">Pour Rate (<span id="rate-val">6</span> ml/s)</label>
+                <input type="range" id="pour-rate" min="2" max="15" step="0.5" value="6">
+            </div>
+
+            <div class="control-info">
+                <h3>Brew Sequence</h3>
+                <ul>
+                    <li><strong>Bloom:</strong> 50ml</li>
+                    <li><em>Pause 20s</em></li>
+                    <li><strong>Pour 2:</strong> 100ml</li>
+                    <li><em>Pause 20s</em></li>
+                    <li><strong>Pour 3:</strong> 100ml</li>
+                </ul>
+            </div>
+
+            <button id="start-btn" class="primary-btn">Start Simulation</button>
+            <button id="reset-btn" class="secondary-btn">Reset</button>
+        </aside>
+
+        <!-- Main Visualization Area -->
+        <main class="visual-panel">
+            <div class="v60-container">
+                <svg id="v60-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="coffee-grad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#3d2314"/>
+                            <stop offset="100%" stop-color="#1f0d05"/>
+                        </linearGradient>
+                        <linearGradient id="water-grad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="rgba(135, 206, 235, 0.4)"/>
+                            <stop offset="100%" stop-color="rgba(135, 206, 235, 0.8)"/>
+                        </linearGradient>
+                        <linearGradient id="ceramic-grad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#e0e0e0"/>
+                            <stop offset="50%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#b0b0b0"/>
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Drip stream to cup -->
+                    <rect id="drip-stream" x="98" y="150" width="4" height="0" fill="#3d2314" opacity="0.8"/>
+
+                    <!-- Cup -->
+                    <path d="M 60,250 C 60,300 140,300 140,250 Z" fill="none" stroke="#666" stroke-width="3"/>
+                    <!-- Liquid in cup -->
+                    <path id="cup-liquid" d="M 62,250 C 62,298 138,298 138,250 Z" fill="#2a140a" transform="scale(1,0) translate(0, 500)"/>
+
+                    <!-- V60 Cone Background / Inner -->
+                    <path d="M 20,50 L 98,150 L 102,150 L 180,50 Z" fill="#222"/>
+
+                    <!-- Water Level -->
+                    <!-- We use a polygon that we'll alter points via JS -->
+                    <polygon id="water-level" points="90,140 110,140 102,150 98,150" fill="url(#water-grad)"/>
+
+                    <!-- Coffee Bed -->
+                    <polygon id="coffee-bed" points="60,100 140,100 102,150 98,150" fill="url(#coffee-grad)"/>
+
+                    <!-- V60 Ceramic Cone (5mm thick) -->
+                    <!-- Outer bounds -->
+                    <path d="M 15,50 L 96,152 Q 100,157 104,152 L 185,50" fill="none" stroke="url(#ceramic-grad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- Pour Stream -->
+                    <rect id="pour-stream" x="96" y="-50" width="8" height="0" fill="rgba(173,216,230,0.6)" rx="4"/>
+                </svg>
+                
+                <!-- Overlay Stats -->
+                <div class="live-stats">
+                    <div>Flow Rate: <span id="live-flow">0.00</span> ml/s</div>
+                    <div>Extracted: <span id="live-vol">0.0</span> ml</div>
+                    <div>Slurry Temp: <span id="live-temp">--</span> °C</div>
+                </div>
+            </div>
+
+            <!-- Charts Segment -->
+            <div class="charts-container">
+                <canvas id="tempChart"></canvas>
+                <canvas id="flowChart"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="physics.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

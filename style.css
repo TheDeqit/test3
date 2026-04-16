@@ -1,0 +1,219 @@
+:root {
+    --bg-dark: #0a0a0f;
+    --panel-bg: #14141d;
+    --text-primary: #e2e2e8;
+    --text-secondary: #8b8b9d;
+    --accent: #d4a373;
+    --accent-hover: #b08d6a;
+    --accent-glow: rgba(212, 163, 115, 0.4);
+    --border-color: #272736;
+    --chart-grid: #333344;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-container {
+    display: flex;
+    width: 95vw;
+    max-width: 1400px;
+    height: 90vh;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+/* Sidebar Styling */
+.controls-panel {
+    width: 320px;
+    padding: 2rem;
+    border-right: 1px solid var(--border-color);
+    background: linear-gradient(to bottom, #1a1a26, var(--panel-bg));
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+}
+
+.controls-panel h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    margin-top: -6px;
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: #2a2a3bc9;
+    border-radius: 2px;
+}
+
+.control-info {
+    background: rgba(0,0,0,0.2);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+.control-info h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.control-info ul {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.primary-btn {
+    background-color: var(--accent);
+    color: var(--bg-dark);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+.primary-btn:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--text-secondary);
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+}
+
+
+/* Main Visualization Area */
+.visual-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    gap: 2rem;
+    background: radial-gradient(circle at center, #1b1b26 0%, var(--panel-bg) 100%);
+    overflow-y: auto;
+}
+
+.v60-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 45vh;
+}
+
+#v60-svg {
+    height: 100%;
+    max-width: 100%;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+}
+
+.live-stats {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(20, 20, 29, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.charts-container {
+    display: flex;
+    gap: 1.5rem;
+    flex: 1;
+    min-height: 250px;
+}
+
+.charts-container canvas {
+    flex: 1;
+    background: #111116;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    max-height: 100%;
+}
+
+.tooltip {
+    cursor: help;
+    color: var(--text-secondary);
+}
